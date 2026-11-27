@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social King - SMM Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#15152a;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#b78aff}
+button{background:#873df5;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+main{padding:22px;max-width:1000px;margin:auto}
+.hero{padding:30px 20px;background:linear-gradient(120deg,#27134d,#171b3d);border-radius:15px;margin-bottom:25px}
+h1{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.platform{background:#19192d;padding:18px;border-radius:12px;text-align:center;border:1px solid #33334d}
+.platform span{font-size:28px;display:block;margin-bottom:9px}
+.panel{background:#19192d;padding:20px;border-radius:14px;margin-top:25px}
+input,select{width:100%;padding:13px;margin:9px 0 16px;background:#10101e;color:white;border:1px solid #41415a;border-radius:8px}
+small{color:#aaa}
+footer{text-align:center;color:#999;padding:25px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">👑 SOCIAL KING</div>
+  <button onclick="alert('Login feature coming soon')">Login</button>
+</header>
+<main>
+<section class="hero">
+<h1>Welcome to Social King 👑</h1>
+<p>All-in-One Social Media Marketing Platform</p>
+<small>Discover social media promotion and creator marketing services.</small>
+</section>
+
+<h2>Our Platforms</h2>
+<div class="grid" id="platforms"></div>
+
+<section class="panel">
+<h2>Place an Order</h2>
+<form id="orderForm">
+<label>Choose Platform</label>
+<select id="platform"></select>
+
+<label>Choose Service</label>
+<select id="service">
+<option>Social Media Management</option>
+<option>Content Creation</option>
+<option>SEO & Optimization</option>
+<option>Creator Promotion Campaign</option>
+<option>Social Media Advertising</option>
+</select>
+
+<label>Profile / Campaign Link</label>
+<input type="url" placeholder="Enter your link" required>
+
+<label>Order Details</label>
+<input type="text" placeholder="Describe your requirements" required>
+
+<button type="submit">Submit Request</button>
+</form>
+<p><small>Demo only: no payment or live order is processed yet.</small></p>
+</section>
+</main>
+<footer>© 2026 Social King | All Rights Reserved</footer>
+
+<script>
+const names=[
+["Instagram","📸"],["YouTube","▶️"],
+["Facebook","🔵"],["TikTok","🎵"],
+["Telegram","✈️"],["WhatsApp","🟢"],
+["X (Twitter)","𝕏"],["Threads","🧵"],
+["Pinterest","📌"],["Snapchat","👻"],
+["LinkedIn","💼"],["Twitch","🟣"],
+["Reddit","🤖"],["Discord","🎮"],
+["Spotify","🎧"]
+];
+const grid=document.getElementById("platforms");
+const select=document.getElementById("platform");
+names.forEach(([name,emoji])=>{
+let card=document.createElement("div");
+card.className="platform";
+card.innerHTML=`<span>${emoji}</span>${name}`;
+grid.appendChild(card);
+let option=document.createElement("option");
+option.textContent=name;
+select.appendChild(option);
+});
+document.getElementById("orderForm").addEventListener("submit",e=>{
+e.preventDefault();
+alert("Demo request received! Live order system will be connected later.");
+});
+</script>
+</body>
+</html>
